@@ -115,6 +115,7 @@ img,svg{max-width:100%}
 .btn.msn-optional{background:transparent!important;border:1.5px solid currentColor}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 .footer strong{color:var(--footer-strong)}
+.footer{padding-top:18px;border-top:1px solid var(--line)}
 input::placeholder,textarea::placeholder{color:var(--placeholder)}
 
 /* ---------- نمای ۱: فرم سفارش ---------- */
@@ -216,7 +217,7 @@ dialog.mp-dlg.mp-modal{width:min(440px,calc(100vw - 32px))}
 .mp-box .mp-bar{justify-content:flex-end;margin-top:4px}
 
 /* باکس QR کد سایت */
-.qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px}
+.qr-box{display:none!important}
 .qr-img{background:#ffffff;border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 10px 30px #0003;line-height:0}
 .qr-img svg{display:block;width:112px;height:112px}
 .qr-cap{font-size:11px;color:var(--muted);font-weight:600}
@@ -290,7 +291,6 @@ dialog.mp-dlg.mp-modal{width:min(440px,calc(100vw - 32px))}
   .mp-head h2{font-size:18px}
   .mp-desc{font-size:12px}
   .mp-meta{margin-inline-start:0}
-  .qr-img svg{width:128px;height:128px}
   .footer{font-size:11px}
   .toast{left:12px;right:12px;transform:none;text-align:center;bottom:calc(14px + env(safe-area-inset-bottom))}
 }
@@ -377,7 +377,6 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
   <div class="brand"><div class="logo" id="brandLogo">✦</div><div><h1 id="brandName">کافی‌نت ایده برتر</h1><small id="brandTagline">سفارش طراحی و مستر پرامپت محتوا</small></div></div>
   <div class="top-actions">
     <div class="contact">☎ <span class="phone-display">09927447634</span></div>
-    <button class="btn secondary" id="installBtn" type="button">📲 نصب اپ</button>
     <button class="btn secondary" id="settingsBtn" type="button">⚙️ تنظیمات</button>
     <button class="icon-btn" id="themeBtn" type="button" title="تغییر حالت شب / روز">☀️</button>
   </div>
@@ -639,7 +638,7 @@ function applyTheme(t){
  document.querySelector('meta[name=theme-color]').content=t==='light'?'#eef1fb':'#101326';
  localStorage.setItem(LS_THEME,t);
 }
-$('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+$('themeBtn').addEventListener('click',()=>{applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');cloudPush();});
 applyTheme(localStorage.getItem(LS_THEME)||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 /* ---------- تب‌بندی دو ابزار ---------- */
 function showView(v){
@@ -1131,10 +1130,10 @@ const cloudOn=!SB_URL.includes('YOUR-')&&!SB_KEY.includes('YOUR-')&&!SB_OWNER_ID
 const canon=v=>Array.isArray(v)?v.map(canon):(v&&typeof v==='object')?Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{}):v;
 const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
 const setCloudStatus=t=>{const e=$('cloudStatus');if(e)e.textContent=t;};
-/* رمز عبور تنظیمات فقط روی همان دستگاه می‌ماند و در ابر ذخیره نمی‌شود */
+ /* رمز پنل تنظیمات از رمز ورود مدیر جداست و همراه تنظیمات همگام می‌شود */
 function cloudPayload(){
- const c={...cfg};delete c.password;
- return {cfg:c,mp:{name:localStorage.getItem('mp_user_name')||'',handle:localStorage.getItem('mp_user_handle')||'',img:localStorage.getItem('mp_user_img')||''}};
+  const c={...cfg};
+ return {cfg:c,theme:document.documentElement.dataset.theme||'dark',mp:{name:localStorage.getItem('mp_user_name')||'',handle:localStorage.getItem('mp_user_handle')||'',img:localStorage.getItem('mp_user_img')||''}};
 }
 function cloudPush(){
  if(!sb)return Promise.resolve(false);
@@ -1153,11 +1152,11 @@ function cloudPush(){
 }
 function applyCloud(p){
  if(!p||!p.cfg)return;
- const pw=cfg.password;
- cfg={...clone(DEFAULT_CONFIG),...p.cfg,password:pw};
+  cfg={...clone(DEFAULT_CONFIG),...p.cfg};
  cfg.phones=(Array.isArray(cfg.phones)&&cfg.phones.length?cfg.phones:[DEFAULT_CONFIG.phone]).filter(Boolean);
  cfg.phone=cfg.phones[0];
  localStorage.setItem(LS_CFG,JSON.stringify(cfg));
+  if(p.theme==='light'||p.theme==='dark')applyTheme(p.theme);
  if(p.mp){
   localStorage.setItem('mp_user_name',p.mp.name||'');
   if(p.mp.handle)localStorage.setItem('mp_user_handle',p.mp.handle);else localStorage.removeItem('mp_user_handle');
@@ -1406,6 +1405,7 @@ render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 (function(){
  const btn=document.getElementById('installBtn');
+ if(!btn)return;
  const isStandalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  if(isStandalone){btn.style.display='none';return}
  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1427,3 +1427,4 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator
 </script>
 </body>
 </html>
+
