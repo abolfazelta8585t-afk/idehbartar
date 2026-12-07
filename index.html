@@ -371,6 +371,56 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
   .layout, .mp-app, .mp-panel { width:100%; }
 }
 
+/* ---------- جهت بصری داشبورد SaaS الهام‌گرفته از نمونه ---------- */
+:root{
+  --purple:#3f9fbd;--pink:#70b9c9;--orange:#f4b639;--green:#73b79a;
+  --body-bg:#171b20;--card-bg:#20262c;--hero-bg:linear-gradient(120deg,#26343b,#1d252b);
+  --hero-glow:#44a0be24;--hero-eyebrow:#8bc8d7;--hero-soft:#b7c1c6;
+  --panel2:#2a3239;--line:#3a444c;--secondary-bg:#2b343a;--secondary-border:#4b5962;
+  --secondary-ink:#e7edf0;--contact-ink:#9bd5df;--footer-strong:#8cc9d7;
+}
+[data-theme="light"]{
+  --bg:#edf0ef;--ink:#252a2d;--muted:#6f767a;--line:#d8dddc;--panel2:#f8faf9;
+  --body-bg:#edf0ef;--card-bg:#ffffff;--hero-bg:linear-gradient(120deg,#e1f1f3,#f7f8f6);
+  --hero-glow:#44a0be22;--hero-eyebrow:#277f98;--hero-soft:#56656b;
+  --input-bg:#ffffff;--input-line:#cfd8d8;--label-ink:#394347;--select-opt:#ffffff;
+  --service-bg:#f5f8f7;--service-ink:#3d494d;--chip-bg:#ffffff;--chip-border:#d0dddd;
+  --chip-ink:#45636b;--summary-bg:#f7f9f8;--summary-ink:#3d494d;--summary-empty:#899397;
+  --tip-bg:#fff8e6;--tip-border:#f0d48a;--tip-ink:#745d20;--secondary-bg:#f5f8f7;
+  --secondary-ink:#334349;--secondary-border:#cbd7d7;--contact-ink:#277f98;
+  --footer-strong:#277f98;--overlay-bg:#17202666;--purple:#3f9fbd;--pink:#70b9c9;
+}
+body{letter-spacing:-.01em}
+.wrap{max-width:1240px;padding-top:22px}
+.top{padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3f9fbd,#246b80);box-shadow:0 8px 22px #44a0be35}
+.brand h1{font-size:18px}
+.top-actions{gap:8px}
+.contact{border-radius:11px;padding:7px 12px;font-size:12px}
+.hero{border-radius:18px;padding:28px 30px;margin-bottom:18px;box-shadow:0 12px 30px #0001}
+.hero h2{font-size:clamp(24px,3.5vw,36px)}
+.tabs{gap:7px;margin-bottom:18px}
+.tab{border-radius:10px;padding:10px 15px;font-size:13px}
+.tab.active{background:#44a0be22;border-color:#44a0be;box-shadow:inset 0 0 0 1px #44a0be}
+.card{border-radius:17px;padding:22px;box-shadow:0 10px 28px #00000014}
+.section-title{font-size:16px;margin-bottom:17px}
+.section-title span{width:29px;height:29px;border-radius:9px;background:#44a0be20;color:#3f9fbd}
+.btn{border-radius:10px}
+.primary{background:linear-gradient(110deg,#3f9fbd,#2e829e);box-shadow:0 7px 18px #3f9fbd35}
+.services{gap:8px}
+.service label{border-radius:10px;min-height:50px}
+.preview{top:14px}
+.summary{border-radius:11px}
+.tip{border-radius:11px}
+.mp-panel{border-radius:17px;box-shadow:0 10px 28px #00000014}
+.mp-nav-item,.mp-user{border-radius:10px}
+.mp-nav-item[aria-selected="true"]{background:#44a0be20;border-color:#44a0be;box-shadow:inset 0 0 0 1px #44a0be}
+.mp-row[aria-current="true"]{background:#44a0be20;box-shadow:inset -3px 0 0 #3f9fbd}
+.modal{border-radius:17px}
+.cfg-row{border-radius:11px}
+.footer{margin-top:24px}
+@media(max-width:800px){.wrap{padding-top:14px}.top{align-items:flex-start}.hero{padding:23px 20px}.card{padding:18px}}
+
 </style>
 </head>
 <body>
