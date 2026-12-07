@@ -1346,8 +1346,8 @@ function renderEditor(){
     toast("مستر پرامپت کپی شد ✓");
     setTimeout(()=>{copy.textContent="کپی مستر پرامپت";copy.classList.remove("done")},1600);
   };
-  const dup=el("button",{className:"btn secondary",textContent:"⧉ تکثیر مستر پرامپت",title:"ساخت یک کپی قابل ویرایش از این مستر پرامپت"});
-  dup.setAttribute("aria-label","تکثیر مستر پرامپت");
+  const dup=el("button",{className:"btn secondary",textContent:"＋ اضافه کردن",title:"اضافه کردن نسخهٔ قابل ویرایش"});
+  dup.setAttribute("aria-label","اضافه کردن");
   dup.onclick=()=>{s.prompts.splice(s.sel+1,0,{title:p.title+" (کپی)",text:p.text,vals:{...p.vals}});s.sel++;render()};
   const del=el("button",{className:"btn danger",textContent:"حذف"});
   del.onclick=()=>{if(!confirm("«"+(p.title||"بدون عنوان")+"» حذف شود؟"))return;s.prompts.splice(s.sel,1);s.sel=Math.max(0,s.sel-1);render()};
