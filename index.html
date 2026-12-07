@@ -162,6 +162,8 @@ input::placeholder,textarea::placeholder{color:var(--placeholder)}
 .cfg-row .chk input{width:auto}
 .cfg-row .btn{padding:8px 11px}
 .cfg-hint{font-size:11px;color:var(--placeholder);margin:10px 2px 0;direction:rtl}
+.theme-row{justify-content:space-between}
+.theme-row .cfg-hint{font-size:12px;color:var(--text)}
 
 /* ---------- نمای ۲: مستر پرامپت ---------- */
 .mp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 4px 14px}
@@ -378,7 +380,6 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
   <div class="top-actions">
     <div class="contact">☎ <span class="phone-display">09927447634</span></div>
     <button class="btn secondary" id="settingsBtn" type="button">⚙️ تنظیمات</button>
-    <button class="icon-btn" id="themeBtn" type="button" title="تغییر حالت شب / روز">☀️</button>
   </div>
 </header>
 
@@ -494,6 +495,11 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head"><h3>⚙️ تنظیمات فرم سفارش</h3><button class="icon-btn" id="closeSettings" type="button">✕</button></div>
     <p class="sub">تغییرات پس از ورود مدیر در فضای ابری ذخیره شده و به‌صورت خودکار برای همه‌ی بازدیدکنندگان به‌روز می‌شود.</p>
+    <h4 class="cfg-title">🎨 ظاهر سایت</h4>
+    <div class="cfg-row theme-row">
+      <span class="cfg-hint" style="margin:0">حالت نمایش سایت</span>
+      <button class="btn secondary small" id="themeBtn" type="button" title="تغییر حالت شب / روز">☀️ حالت روز</button>
+    </div>
     <h4 class="cfg-title">☎ شماره تماس‌ها (اولی اصلی است)</h4>
     <div id="phoneRows"></div>
     <button class="btn secondary small" id="addPhoneRow" type="button">＋ افزودن شماره تماس</button>
@@ -633,7 +639,7 @@ async function copyText(text){
 const LS_THEME='ib_site_theme';
 function applyTheme(t){
  document.documentElement.dataset.theme=t;
- $('themeBtn').textContent=t==='light'?'🌙':'☀️';
+ $('themeBtn').textContent=t==='light'?'🌙 حالت شب':'☀️ حالت روز';
  $('themeBtn').title=t==='light'?'رفتن به حالت شب':'رفتن به حالت روز';
  document.querySelector('meta[name=theme-color]').content=t==='light'?'#eef1fb':'#101326';
  localStorage.setItem(LS_THEME,t);
