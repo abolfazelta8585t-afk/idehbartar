@@ -426,6 +426,68 @@ body{letter-spacing:-.01em}
 .footer{margin-top:24px}
 @media(max-width:800px){.wrap{padding-top:14px}.top{align-items:flex-start}.hero{padding:23px 20px}.card{padding:18px}}
 
+/* ---------- تم اصلی جدید: کارت‌های سفید، سرمه‌ای و بنفش/آبی ---------- */
+:root{
+  --bg:#f4f6ff;--ink:#11164b;--muted:#6d7298;--line:#dfe3ff;--panel2:#f8f9ff;
+  --body-bg:radial-gradient(circle at 8% 0%,#e8eaff 0,transparent 32%),#f4f6ff;
+  --card-bg:#ffffff;--hero-bg:linear-gradient(135deg,#ffffff 0%,#f2f1ff 58%,#edf6ff 100%);
+  --hero-glow:#6b45ff18;--hero-eyebrow:#5b35d8;--hero-soft:#535a82;
+  --input-bg:#ffffff;--input-line:#d5daf8;--placeholder:#a0a6c5;--label-ink:#343a69;
+  --select-opt:#ffffff;--service-bg:#ffffff;--service-ink:#171b55;
+  --chip-bg:#ffffff;--chip-border:#dfe2ff;--chip-ink:#353a73;
+  --summary-bg:#f8f9ff;--summary-ink:#3b416e;--summary-empty:#9298b7;
+  --tip-bg:#f2efff;--tip-border:#d7caff;--tip-ink:#51419e;
+  --secondary-bg:#f5f6ff;--secondary-ink:#24295e;--secondary-border:#d2d7fb;
+  --contact-ink:#4e35bc;--footer-strong:#5934d0;--overlay-bg:#1a1b3a55;
+  --purple:#6334f4;--pink:#a758ff;--orange:#ff9f35;--green:#30ad85;
+}
+[data-theme="dark"]{
+  --bg:#11142e;--ink:#f7f7ff;--muted:#a9aed0;--line:#34396d;--panel2:#1d2245;
+  --body-bg:radial-gradient(circle at 8% 0%,#302566 0,transparent 34%),#11142e;
+  --card-bg:#191d3a;--hero-bg:linear-gradient(135deg,#1d2143,#25204b 58%,#172c52);
+  --hero-glow:#8055ff2c;--hero-eyebrow:#c9b8ff;--hero-soft:#c2c6e2;
+  --input-bg:#111631;--input-line:#414875;--placeholder:#7f88b5;--label-ink:#d8dcf5;
+  --select-opt:#171b39;--service-bg:#1a1f40;--service-ink:#f1f2ff;
+  --chip-bg:#ffffff0b;--chip-border:#ffffff25;--chip-ink:#e7e5ff;
+  --summary-bg:#111631;--summary-ink:#d7dcf2;--summary-empty:#858eb7;
+  --tip-bg:#6d4aff18;--tip-border:#856bff55;--tip-ink:#d5caff;
+  --secondary-bg:#252b55;--secondary-ink:#f1f2ff;--secondary-border:#4c568b;
+  --contact-ink:#d3c7ff;--footer-strong:#cbbaff;--overlay-bg:#050616aa;
+}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var(--ink)}
+.wrap{max-width:1180px;padding-top:20px}
+.top{padding:8px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#347cf6,#7438ef 68%,#bd53ff);box-shadow:0 10px 24px #6334f433}
+.contact{background:var(--card-bg);border-color:var(--line);color:var(--contact-ink);border-radius:16px}
+.hero{border-color:#e0e3ff;border-radius:26px;background:var(--hero-bg);box-shadow:0 18px 45px #4f4ad31a}
+.hero:after{background:linear-gradient(135deg,#6334f42a,#39a5ff1c);filter:blur(8px)}
+.eyebrow{color:var(--hero-eyebrow)}
+.hero h2{color:var(--ink)}
+.tabs{background:transparent}
+.tab{border-radius:14px;background:var(--card-bg);border-color:var(--line);color:var(--ink)}
+.tab.active{background:linear-gradient(135deg,#f3efff,#eef5ff);border-color:#7040ff;box-shadow:0 5px 16px #6334f422,inset 0 0 0 1px #7040ff}
+.card{border-color:var(--line);border-radius:21px;background:var(--card-bg);box-shadow:0 14px 35px #4851a314}
+.section-title span{background:linear-gradient(135deg,#e9e3ff,#e2f1ff);color:#6234e9}
+.btn.primary{background:linear-gradient(110deg,#5b32e9,#387ff6);box-shadow:0 9px 22px #5635e936}
+.btn.secondary{background:var(--secondary-bg);border-color:var(--secondary-border)}
+.service label{position:relative;overflow:hidden;border-color:#dce1ff;border-radius:18px;background:var(--service-bg);color:var(--service-ink);box-shadow:0 8px 18px #5359a00c}
+.service label:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff00,#eef0ff88);pointer-events:none}
+.service-icon{position:relative;z-index:1;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e4f0ff,#f2e8ff);color:#4d4de5;box-shadow:0 6px 12px #5d69de1f}
+.service:nth-child(2) .service-icon{background:linear-gradient(145deg,#fff1d9,#e5e3ff);color:#f18a13}
+.service:nth-child(3) .service-icon{background:linear-gradient(145deg,#dff6ff,#e4e6ff);color:#227be9}
+.service:nth-child(4) .service-icon{background:linear-gradient(145deg,#f0e2ff,#dfeaff);color:#7438ef}
+.service:nth-child(5) .service-icon{background:linear-gradient(145deg,#e4f2ff,#e5eaff);color:#246cd8}
+.service:nth-child(6) .service-icon{background:linear-gradient(145deg,#ffe9d9,#f2e2ff);color:#e15e35}
+.service input:checked+label{border-color:#6735f4;background:linear-gradient(135deg,#f7f3ff,#eef5ff);color:#4b25c5;box-shadow:0 8px 22px #6334f42b,inset 0 0 0 1px #6735f4}
+.service input:checked+label:after{content:"✓";position:absolute;top:9px;right:9px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#5422e8;color:#fff;font-size:13px;font-weight:900;box-shadow:0 4px 10px #5422e855}
+.service input:checked+label .service-icon{background:linear-gradient(135deg,#6334f4,#347cf6);color:#fff}
+.service input:focus-visible+label{outline:3px solid #6334f455;outline-offset:3px}
+.summary,.tip,.mp-panel,.modal,.cfg-row{border-color:var(--line)}
+.mp-nav-item,.mp-user{background:var(--card-bg);border-color:var(--line)}
+.mp-nav-item[aria-selected="true"]{background:#eee9ff;border-color:#7040ff;box-shadow:inset 0 0 0 1px #7040ff}
+[data-theme="dark"] .mp-nav-item[aria-selected="true"]{background:#6334f426}
+@media(max-width:800px){.service label{min-height:88px}.hero{border-radius:21px}}
+
 </style>
 </head>
 <body>
