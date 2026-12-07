@@ -379,7 +379,7 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
   <div class="brand"><div class="logo" id="brandLogo">✦</div><div><h1 id="brandName">کافی‌نت ایده برتر</h1><small id="brandTagline">سفارش طراحی و مستر پرامپت محتوا</small></div></div>
   <div class="top-actions">
     <div class="contact">☎ <span class="phone-display">09927447634</span></div>
-    <button class="btn secondary" id="settingsBtn" type="button">⚙️ تنظیمات</button>
+    <button class="btn secondary" id="settingsBtn" type="button">⚙️ پنل ادمین</button>
   </div>
 </header>
 
@@ -493,7 +493,7 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
 <!-- پنل تنظیمات فرم سفارش -->
 <div class="overlay" id="settingsOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="modal-head"><h3>⚙️ تنظیمات فرم سفارش</h3><button class="icon-btn" id="closeSettings" type="button">✕</button></div>
+    <div class="modal-head"><h3>⚙️ پنل ادمین</h3><button class="icon-btn" id="closeSettings" type="button">✕</button></div>
     <p class="sub">تغییرات پس از ورود مدیر در فضای ابری ذخیره شده و به‌صورت خودکار برای همه‌ی بازدیدکنندگان به‌روز می‌شود.</p>
     <h4 class="cfg-title">🎨 ظاهر سایت</h4>
     <div class="cfg-row theme-row">
@@ -580,8 +580,8 @@ button, .btn, .tab { white-space:normal; overflow-wrap:anywhere; }
 <!-- مودال ورود با رمز به تنظیمات -->
 <div class="overlay" id="pwOverlay">
   <div class="modal" style="max-width:400px" role="dialog" aria-modal="true">
-    <div class="modal-head"><h3>🔐 ورود به تنظیمات</h3></div>
-    <p class="sub" id="pwGateMsg">برای ورود به پنل تنظیمات، رمز عبور را وارد کنید.</p>
+    <div class="modal-head"><h3>🔐 ورود به پنل ادمین</h3></div>
+    <p class="sub" id="pwGateMsg">برای ورود به پنل ادمین، رمز عبور را وارد کنید.</p>
     <input type="password" id="pwGateInput" placeholder="رمز عبور" style="direction:ltr;text-align:left">
     <div class="actions">
       <button class="btn primary" id="pwGateBtn" type="button">✓ ورود</button>
@@ -864,7 +864,7 @@ async function hashPw(pw){
 const hasPassword=()=>!!(cfg.password&&cfg.password.hash);
 $('settingsBtn').addEventListener('click',()=>{
  if(hasPassword()){
-  $('pwGateMsg').textContent='برای ورود به پنل تنظیمات، رمز عبور را وارد کنید.';
+  $('pwGateMsg').textContent='برای ورود به پنل ادمین، رمز عبور را وارد کنید.';
   $('pwGateInput').value='';
   $('pwOverlay').classList.add('open');
   setTimeout(()=>$('pwGateInput').focus(),100);
@@ -918,7 +918,7 @@ function openSettings(){
  $('cfgPw1').value='';$('cfgPw2').value='';$('cfgPwNew').value='';$('cfgPwNew2').value='';
  $('pwHint').textContent=pwOn
   ?'رمز عبور فعال است. برای تغییر، رمز جدید را وارد و ذخیره کنید؛ برای حذف، دکمه «حذف رمز» را بزنید.'
-  :'در صورت تعیین رمز، باز کردن پنل تنظیمات در آینده نیاز به رمز خواهد داشت. اگر رمز را فراموش کنید، با پاک‌کردن داده‌های سایت در مرورگر به حالت اولیه برمی‌گردد.';
+  :'در صورت تعیین رمز، باز کردن پنل ادمین در آینده نیاز به رمز خواهد داشت. اگر رمز را فراموش کنید، با پاک‌کردن داده‌های سایت در مرورگر به حالت اولیه برمی‌گردد.';
  removePwFlag=false;
  const mr=$('msnRows');mr.innerHTML='';
  cfg.messengers.forEach(m=>mr.appendChild(msnRow(m)));
