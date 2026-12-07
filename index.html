@@ -113,6 +113,13 @@ img,svg{max-width:100%}
 .btn.danger{background:transparent;border:1px solid var(--danger-border);color:var(--danger-ink)}
 .btn.msn{color:#fff}
 .btn.msn-optional{background:transparent!important;border:1.5px solid currentColor}
+.send-launcher{width:100%;min-height:54px;font-size:14px}
+#orderForm>.actions{flex-direction:column;align-items:center;gap:12px}
+#orderForm>.actions .send-launcher{width:100%}
+#orderForm>.actions button[type="reset"]{width:min(260px,100%);min-height:48px;font-size:14px}
+.messenger-modal{max-width:520px}
+.messenger-options{flex-direction:column;margin-top:8px}
+.messenger-options .btn{width:100%;min-height:48px}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 .footer strong{color:var(--footer-strong)}
 .footer{padding-top:18px;border-top:1px solid var(--line)}
@@ -488,6 +495,23 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
 [data-theme="dark"] .mp-nav-item[aria-selected="true"]{background:#6334f426}
 @media(max-width:800px){.service label{min-height:88px}.hero{border-radius:21px}}
 
+/* ---------- چیدمان متفاوت کارت‌های نوع سفارش ---------- */
+.services{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.service label{min-height:78px;flex-direction:row;justify-content:flex-start;align-items:center;text-align:right;gap:11px;padding:11px 13px;border-radius:16px}
+.service-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.service-copy b{font-size:13px;font-weight:800;line-height:1.55}
+.service-copy small{font-size:10px;color:var(--muted);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.service-icon{flex:0 0 40px;width:40px;height:40px;border-radius:12px}
+.service input:checked+label{border-color:#6735f4;border-right:4px solid #6735f4;box-shadow:0 7px 18px #6334f41c,inset 0 0 0 1px #6735f4}
+.service input:checked+label:after{top:50%;right:auto;left:11px;transform:translateY(-50%);width:20px;height:20px;font-size:11px}
+.service input:checked+label .service-copy{padding-left:22px}
+.optional-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:800;line-height:1;color:#5a35d2;background:#f0ebff;border:1px solid #d5c8ff;border-radius:999px;padding:4px 7px;white-space:nowrap}
+.required-star{display:inline-block;color:#d33b67;font-size:12px;font-weight:900;line-height:1;margin-inline-start:2px}
+[data-theme="dark"] .optional-tag{color:#d9ceff;background:#382b70;border-color:#6251a8}
+.btn.msn-optional .optional-tag{color:#fff;background:currentColor;border-color:transparent}
+@media(max-width:800px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.service label{min-height:82px;padding:10px}.service-copy small{font-size:9.5px}}
+@media(max-width:420px){.services{grid-template-columns:1fr}.service label{min-height:72px}.service-copy small{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -495,7 +519,7 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
 <header class="top">
   <div class="brand"><div class="logo" id="brandLogo">✦</div><div><h1 id="brandName">کافی‌نت ایده برتر</h1><small id="brandTagline">سفارش طراحی و مستر پرامپت محتوا</small></div></div>
   <div class="top-actions">
-    <div class="contact">☎ <span class="phone-display">09927447634</span></div>
+    <button class="btn secondary" id="userPanelBtn" type="button">👤 پنل کاربر</button>
     <button class="btn secondary" id="settingsBtn" type="button">⚙️ پنل ادمین</button>
   </div>
 </header>
@@ -522,31 +546,31 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
     <div class="field"><label for="name">نام و نام خانوادگی *</label><input id="name" placeholder="مثلاً علی رضایی" required></div>
     <div class="field"><label for="phone">شماره تماس *</label><input id="phone" type="tel" placeholder="09xxxxxxxxx" required><button type="button" class="btn secondary small" id="addPhone" style="margin-top:2px">＋ شماره تماس دیگر</button></div>
     <div class="field full" id="extraPhones" style="display:none"></div>
-    <div class="field full"><label for="business">نام کسب‌وکار یا مجموعه</label><input id="business" placeholder="نام برند، فروشگاه یا سازمان"></div>
+    <div class="field full"><label for="business">نام کسب‌وکار یا مجموعه <small class="optional-tag">اختیاری</small></label><input id="business" placeholder="نام برند، فروشگاه یا سازمان"></div>
   </div>
   <div class="divider"></div>
   <h3 class="section-title"><span>02</span> نوع سفارش</h3>
   <div class="services" id="servicesWrap"></div>
   <div class="grid" style="margin-top:16px">
-    <div class="field full"><label for="titleText">عنوان اصلی طرح *</label><input id="titleText" placeholder="عنوانی که روی طرح نوشته می‌شود" required></div>
-    <div class="field full"><label for="copy">متن دقیق نوشته‌های داخل طرح *</label><textarea id="copy" placeholder="تمام متن‌هایی که باید روی بنر یا پوستر درج شوند را بنویسید..." required></textarea></div>
+    <div class="field full"><label for="titleText">عنوان اصلی طرح <small class="optional-tag">اختیاری</small></label><input id="titleText" placeholder="عنوانی که روی طرح نوشته می‌شود"></div>
+    <div class="field full"><label for="copy">متن دقیق نوشته‌های داخل طرح <small class="optional-tag">اختیاری</small></label><textarea id="copy" placeholder="تمام متن‌هایی که باید روی بنر یا پوستر درج شوند را بنویسید..."></textarea></div>
   </div>
   <div class="divider"></div>
   <h3 class="section-title"><span>03</span> سلیقه و جزئیات طراحی</h3>
   <div class="grid">
-    <div class="field"><label for="colors">رنگ‌های موردعلاقه</label><input id="colors" placeholder="مثلاً مشکی و طلایی"></div>
-    <div class="field"><label for="deadline">زمان تحویل موردنیاز</label><input id="deadline" placeholder="مثلاً تا پنجشنبه عصر"></div>
-    <div class="field"><label for="bannerSize">سایز سفارش</label><select id="bannerSize"><option value="">انتخاب کنید</option><option>بنر سر درب مغازه</option><option>تابلو هشتی</option><option>تابلو بادبانی</option><option>تبلیغاتی 2*3</option><option>تبلیغاتی 3*4</option><option>کارت ویزیت</option></select></div>
-    <div class="field"><label>ابعاد سفارش (متر) — اختیاری</label><div style="display:flex;gap:8px;align-items:center">
-      <input id="bannerH" list="sizeHList" placeholder="افقی" style="direction:ltr;text-align:center" autocomplete="off">
+    <div class="field"><label for="colors">رنگ‌های موردعلاقه <small class="optional-tag">اختیاری</small></label><input id="colors" placeholder="مثلاً مشکی و طلایی"></div>
+    <div class="field"><label for="deadline">زمان تحویل موردنیاز <small class="optional-tag">اختیاری</small></label><input id="deadline" placeholder="مثلاً تا پنجشنبه عصر"></div>
+    <div class="field"><label for="bannerSize">سایز سفارش <small class="required-star" aria-label="اجباری">*</small></label><input id="bannerSize" list="bannerSizeList" placeholder="انتخاب یا تایپ کنید" required autocomplete="off"><datalist id="bannerSizeList"><option value="بنر سر درب مغازه"><option value="تابلو هشتی"><option value="تابلو بادبانی"><option value="تبلیغاتی 2*3"><option value="تبلیغاتی 3*4"><option value="کارت ویزیت"></datalist></div>
+    <div class="field"><label>ابعاد سفارش (متر) <small class="required-star" aria-label="اجباری">*</small></label><div style="display:flex;gap:8px;align-items:center">
+      <input id="bannerH" list="sizeHList" placeholder="افقی" style="direction:ltr;text-align:center" autocomplete="off" required>
       <span style="color:var(--muted);flex:none">×</span>
-      <input id="bannerV" list="sizeVList" placeholder="عمودی" style="direction:ltr;text-align:center" autocomplete="off">
+      <input id="bannerV" list="sizeVList" placeholder="عمودی" style="direction:ltr;text-align:center" autocomplete="off" required>
     </div><datalist id="sizeHList"><option value="1"><option value="2"><option value="3"><option value="4"><option value="6"><option value="8"></datalist><datalist id="sizeVList"><option value="1"><option value="2"><option value="3"><option value="4"><option value="5"></datalist></div>
-    <div class="field full"><label for="references">توضیحات تکمیلی و نمونه دلخواه</label><textarea id="references" placeholder="ایده، توضیحات، نشانی نمونه یا جزئیات دیگری که به طراح کمک می‌کند..."></textarea></div>
-    <div class="field full"><label for="files">فایل لوگو، عکس یا نمونه (اختیاری)</label><input id="files" type="file" multiple accept="image/*,.pdf"><span class="hint">اگر دستگاه شما اجازه دهد، فایل‌ها همراه متن سفارش مستقیم به اشتراک گذاشته می‌شوند؛ در غیر این‌صورت نام فایل‌ها در متن درج شده و فایل‌ها را در پیام‌رسان پیوست کنید.</span></div>
+    <div class="field full"><label for="references">توضیحات تکمیلی و نمونه دلخواه <small class="optional-tag">اختیاری</small></label><textarea id="references" placeholder="ایده، توضیحات، نشانی نمونه یا جزئیات دیگری که به طراح کمک می‌کند..."></textarea></div>
+    <div class="field full"><label for="files">فایل لوگو، عکس یا نمونه <small class="optional-tag">اختیاری</small></label><input id="files" type="file" multiple accept="image/*,.pdf"><span class="hint">با زدن دکمه ارسال، در گوشی‌های پشتیبان فایل‌ها همراه متن وارد پنجره اشتراک‌گذاری می‌شوند. دکمه کپی نیز تصویر را در صورت پشتیبانی کپی می‌کند؛ فایل‌های دیگر را باید از همان پنجره پیام‌رسان پیوست کنید.</span></div>
   </div>
   <div class="actions">
-    <button class="btn primary" type="button" id="copyBtn">▣ کپی متن کامل سفارش</button>
+    <button class="btn primary send-launcher" type="button" id="copyBtn">▣ کپی متن کامل سفارش و ارسال</button>
     <button class="btn secondary" type="reset">↺ پاک‌کردن فرم</button>
   </div>
 </form>
@@ -554,8 +578,7 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
 <aside class="card preview">
   <div class="preview-head"><h3>پیش‌نمایش سفارش</h3><span class="live"><i class="dot"></i> به‌روزرسانی زنده</span></div>
   <div class="summary empty" id="summary">با تکمیل فرم، خلاصه سفارش شما در این قسمت نمایش داده می‌شود...</div>
-  <div class="actions" style="flex-direction:column" id="sendBox"></div>
-  <div class="tip" id="tipBox">با زدن هر دکمه، پیام‌رسان باز و متن سفارش آماده می‌شود. در <strong>واتساپ</strong> متن خودکار درج می‌شود. در <strong>روبیکا</strong> و <strong>ایتا</strong> متن خودکار کپی می‌شود؛ گفت‌وگوی جدید با شماره <span class="phone-display">09927447634</span> باز کنید و متن را جای‌گذاری کنید. تصاویر و فایل‌ها در صورت پشتیبانی دستگاه همراه متن ارسال می‌شوند.</div>
+  <div class="tip" id="tipBox">با زدن هر دکمه، در صورت پشتیبانی گوشی متن و فایل‌های انتخاب‌شده وارد پنجره اشتراک‌گذاری می‌شوند. در غیر این‌صورت متن سفارش آماده کپی است؛ گفت‌وگوی جدید با شماره <span class="phone-display">09927447634</span> باز کنید و فایل‌ها را از همان‌جا پیوست کنید.</div>
 </aside>
 </div>
 </div>
@@ -583,20 +606,35 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
   </div>
 </div>
 
-<!-- دیالوگ‌های راهنما و درباره‌ی مستر پرامپت (از تنظیمات اصلی هم باز می‌شوند) -->
+<!-- دیالوگ‌های راهنمای سایت و درباره‌ی سایت -->
 <dialog id="dlg-help" class="mp-dlg mp-modal"><div class="mp-box">
-  <h3>راهنمای مستر پرامپت</h3>
+  <h3>راهنمای سایت</h3>
+  <h4>راهنمای ثبت سفارش طراحی</h4>
   <ul>
-    <li>یک بخش را انتخاب کن و از لیست، مستر پرامپت دلخواه را باز کن.</li>
+    <li>نام و شماره تماس را وارد کنید تا امکان پیگیری سفارش وجود داشته باشد.</li>
+    <li>نوع سفارش را انتخاب کنید و سایز و ابعاد سفارش را کامل کنید.</li>
+    <li>در صورت نیاز، توضیحات، نمونه یا فایل خود را اضافه کنید.</li>
+    <li>روی «کپی متن کامل سفارش و ارسال» بزنید و پیام‌رسان موردنظر را انتخاب کنید.</li>
+  </ul>
+  <div class="divider"></div>
+  <h4>راهنمای مستر پرامت</h4>
+  <ul>
+    <li>یک بخش را انتخاب کن و از لیست، مستر پرامت دلخواه را باز کن.</li>
     <li>متغیرها را داخل { } در قالب بنویس. برای هر کدام یک فیلد ساخته می‌شود.</li>
-    <li>متن نهایی همزمان تغییر می‌کند. با «کپی مستر پرامپت» کپی‌اش کن.</li>
+    <li>متن نهایی همزمان تغییر می‌کند. با «کپی مستر پرامت» کپی‌اش کن.</li>
   </ul>
   <div class="mp-bar"><button class="btn primary" data-close>بستن</button></div>
 </div></dialog>
 
 <dialog id="dlg-about" class="mp-dlg mp-modal"><div class="mp-box">
-  <h3>درباره‌ی مستر پرامپت</h3>
-  <p>مجموعه‌ی مستر پرامپت‌های قابل ویرایش برای محتوای اینستاگرام: پست اسلایدی، کاور، استوری، هایلایت و پروفایل.</p>
+  <h3>درباره‌ی سایت</h3>
+  <p>کافی‌نت ایده برتر برای ثبت سفارش‌های طراحی و آماده‌سازی محتوای حرفه‌ای در خدمت شماست.</p>
+  <div class="divider"></div>
+  <h4>درباره‌ی مستر پرامت</h4>
+  <p>مجموعه‌ی مستر پرامت‌های قابل ویرایش برای محتوای اینستاگرام: پست اسلایدی، کاور، استوری، هایلایت و پروفایل.</p>
+  <div class="divider"></div>
+  <h4>ارتباط با ما</h4>
+  <p id="aboutContacts" dir="rtl">شماره تماس: 09370473425</p>
   <div class="mp-bar"><button class="btn primary" data-close>بستن</button></div>
 </div></dialog>
 
@@ -607,20 +645,32 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
 <div class="footer">ساخته‌شده برای <strong id="footerBrand">کافی‌نت ایده برتر</strong> · سفارش طراحی و مستر پرامپت محتوا · ارتباط: <span class="phone-display"></span></div>
 </div>
 
+<!-- پنل کاربر -->
+<div class="overlay" id="userOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:520px">
+    <div class="modal-head"><h3>👤 پنل کاربر</h3><button class="icon-btn" id="closeUserPanel" type="button">✕</button></div>
+    <p class="sub">راهنماها و تنظیمات عمومی سایت</p>
+    <div class="actions" style="flex-direction:column">
+      <button class="btn primary" id="siteHelpBtn" type="button">📘 راهنمای سایت</button>
+      <button class="btn secondary" id="mpAboutBtn" type="button">✦ درباره‌ی سایت</button>
+      <button class="btn secondary" id="mpShareBtn" type="button">↗ معرفی به دوستان</button>
+      <div class="cfg-row theme-row" style="justify-content:space-between;margin:0">
+        <span class="cfg-hint" style="margin:0">حالت نمایش سایت</span>
+        <button class="btn secondary small" id="themeBtn" type="button" title="تغییر حالت شب / روز">☀️ حالت روز</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- پنل تنظیمات فرم سفارش -->
 <div class="overlay" id="settingsOverlay">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head"><h3>⚙️ پنل ادمین</h3><button class="icon-btn" id="closeSettings" type="button">✕</button></div>
     <p class="sub">تغییرات پس از ورود مدیر در فضای ابری ذخیره شده و به‌صورت خودکار برای همه‌ی بازدیدکنندگان به‌روز می‌شود.</p>
-    <h4 class="cfg-title">🎨 ظاهر سایت</h4>
-    <div class="cfg-row theme-row">
-      <span class="cfg-hint" style="margin:0">حالت نمایش سایت</span>
-      <button class="btn secondary small" id="themeBtn" type="button" title="تغییر حالت شب / روز">☀️ حالت روز</button>
-    </div>
-    <h4 class="cfg-title">☎ شماره تماس‌ها (اولی اصلی است)</h4>
+    <h4 class="cfg-title">☎ شماره تماس‌های ارتباطی با ما</h4>
     <div id="phoneRows"></div>
     <button class="btn secondary small" id="addPhoneRow" type="button">＋ افزودن شماره تماس</button>
-    <div class="cfg-hint">شماره اول در سربرگ، فوتر و پیام‌رسان‌ها به‌عنوان شماره اصلی استفاده می‌شود؛ بقیه به‌عنوان شماره‌های تماس دیگر کنار آن نمایش داده می‌شوند.</div>
+    <div class="cfg-hint">شماره‌های این بخش در قسمت «ارتباط با ما» نمایش داده می‌شوند. شماره اول به‌عنوان شماره اصلی پیام‌رسان‌ها استفاده می‌شود؛ می‌توانید شماره‌ها را ویرایش، اضافه یا حذف کنید.</div>
     <h4 class="cfg-title">🏪 نام فروشگاه و لوگو</h4>
     <div class="cfg-row">
       <input type="text" id="cfgBrandName" class="grow" placeholder="نام فروشگاه">
@@ -664,12 +714,9 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
     </div>
     <div class="cfg-hint">اگر عکس پروفایل انتخاب کنید، جای حرف اول نام کاربری در اپ مستر پرامپت می‌نشیند. تصویر خودکار کوچک و ذخیره می‌شود.</div>
     <div class="cfg-row" style="justify-content:flex-start">
-      <button type="button" class="btn secondary small" id="mpShareBtn">↗ معرفی به دوستان</button>
-      <button type="button" class="btn secondary small" id="mpHelpBtn">💡 راهنمای مستر پرامپت</button>
-      <button type="button" class="btn secondary small" id="mpAboutBtn">✦ درباره‌ی مستر پرامپت</button>
       <button type="button" class="btn danger small" id="mpResetBtn">↺ بازگرداندن مستر پرامپت‌ها به حالت اول</button>
     </div>
-    <div class="cfg-hint">نام کاربری شما به‌صورت <b>@نام‌کاربری</b> در اپ مستر پرامپت نمایش داده می‌شود. «معرفی به دوستان» لینک سایت را با شیر سیستم یا کپی به اشتراک می‌گذارد. «حالت اول» همه‌ی ویرایش‌های مستر پرامپت‌ها را پاک می‌کند.</div>
+    <div class="cfg-hint">نام کاربری شما به‌صورت <b>@نام‌کاربری</b> در اپ مستر پرامپت نمایش داده می‌شود. بازگردانی، همه‌ی ویرایش‌های مستر پرامپت‌ها را به حالت اول برمی‌گرداند.</div>
     <h4 class="cfg-title">🔄 همگام‌سازی تنظیمات بین دستگاه‌ها</h4>
     <div class="cfg-row" id="cloudLogin" style="display:none">
       <input type="email" id="cloudEmail" class="grow" placeholder="ایمیل مدیر" style="direction:ltr;text-align:left">
@@ -716,6 +763,15 @@ body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--body-bg);color:var
     <div class="actions">
       <button class="btn primary" id="selectCopyBtn" type="button">▣ انتخاب کل متن</button>
     </div>
+  </div>
+</div>
+
+<!-- انتخاب پیام‌رسان پس از کپی سفارش -->
+<div class="overlay" id="messengerOverlay">
+  <div class="modal messenger-modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>📤 انتخاب پیام‌رسان</h3><button class="icon-btn" id="closeMessenger" type="button">✕</button></div>
+    <p class="sub">متن سفارش کپی شد. پیام‌رسان موردنظر را انتخاب کنید تا ارسال ادامه پیدا کند.</p>
+    <div class="actions messenger-options" id="sendBox"></div>
   </div>
 </div>
 
@@ -847,7 +903,9 @@ function intlPhone(){
 function renderContact(){
  const all=cfg.phones.join(' / ');
  document.querySelectorAll('.phone-display').forEach(el=>el.textContent=all);
- $('tipBox').innerHTML='با زدن هر دکمه، پیام‌رسان باز و متن سفارش آماده می‌شود. در <strong>واتساپ</strong> متن خودکار درج می‌شود. در <strong>روبیکا</strong> و <strong>ایتا</strong> متن خودکار کپی می‌شود؛ گفت‌وگوی جدید با شماره اصلی <b>'+esc(cfg.phone)+'</b> باز کنید و متن را جای‌گذاری کنید. تصاویر و فایل‌ها در صورت پشتیبانی دستگاه همراه متن ارسال می‌شوند.';
+ const about=$('aboutContacts');
+ if(about)about.textContent='شماره تماس: '+cfg.phones.join('، ');
+ $('tipBox').innerHTML='با زدن هر دکمه، در صورت پشتیبانی گوشی متن و فایل‌های انتخاب‌شده وارد پنجره اشتراک‌گذاری می‌شوند. در غیر این‌صورت متن سفارش آماده کپی است؛ گفت‌وگوی جدید با شماره اصلی <b>'+esc(cfg.phone)+'</b> باز کنید و فایل‌ها را از همان‌جا پیوست کنید.';
 }
 const SERVICE_SVGS={
  'طراحی بنر':'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M6 15l3-3 2 2 3-4 4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="9" r="1.3" fill="currentColor"/></svg>',
@@ -858,11 +916,19 @@ const SERVICE_SVGS={
  'سایر خدمات گرافیکی':'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17.5 15.5 6a2.1 2.1 0 0 1 3 3L7 20.5H4v-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13 8.5 2.5 2.5M18 14.5c1.7.4 2.5 1.2 2.5 2.6 0 2-1.7 3.4-4.1 3.4-1.5 0-2.8-.5-3.7-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 };
 function serviceIcon(p){return '<span class="service-icon">'+(SERVICE_SVGS[p.label]||'<span class="service-emoji">'+esc(p.icon)+'</span>')+'</span>';}
+const SERVICE_HINTS={
+ 'طراحی بنر':'بنر تبلیغاتی و اطلاع‌رسانی',
+ 'طراحی پوستر':'پوستر حرفه‌ای برای چاپ و انتشار',
+ 'استوری و پست':'قالب محتوای شبکه‌های اجتماعی',
+ 'طراحی لوگو':'هویت بصری و لوگوی اختصاصی',
+ 'کارت ویزیت':'کارت ویزیت اختصاصی و مدرن',
+ 'سایر خدمات گرافیکی':'موشن، ادیت و خدمات دیگر'
+};
 function renderProducts(){
  const wrap=$('servicesWrap');wrap.innerHTML='';
  cfg.products.forEach((p,i)=>{
   const d=document.createElement('div');d.className='service';
-  d.innerHTML='<input type="radio" name="service" id="svc'+i+'" value="'+esc(p.label)+'"'+(i===0?' checked':'')+'><label for="svc'+i+'">'+serviceIcon(p)+'<span>'+esc(p.label)+'</span></label>';
+  d.innerHTML='<input type="radio" name="service" id="svc'+i+'" value="'+esc(p.label)+'"'+(i===0?' checked':'')+'><label for="svc'+i+'">'+serviceIcon(p)+'<span class="service-copy"><b>'+esc(p.label)+'</b><small>'+esc(SERVICE_HINTS[p.label]||'برای ثبت سفارش انتخاب کنید')+'</small></span></label>';
   wrap.appendChild(d);
  });
  wrap.querySelectorAll('input[name="service"]').forEach(el=>el.addEventListener('change',update));
@@ -880,8 +946,8 @@ function renderMessengers(){
   b.className='btn msn'+(m.primary?'':' msn-optional');
   b.style.background=m.color;
   if(!m.primary){b.style.color=m.color;}
-  b.innerHTML=esc(m.icon)+' ارسال از طریق '+esc(m.name)+(m.primary?'':' <small>(اختیاری)</small>');
-  b.addEventListener('click',()=>sendVia(m));
+  b.innerHTML=esc(m.icon)+' ارسال از طریق '+esc(m.name)+(m.primary?'':' <span class="optional-tag">اختیاری</span>');
+  b.addEventListener('click',()=>{$('messengerOverlay').classList.remove('open');sendVia(m)});
   box.appendChild(b);
  });
 }
@@ -910,14 +976,38 @@ function messengerUrl(m,text){
   .replace(/\{intl\}/g,intlPhone())
   .replace(/\{text\}/g,encodeURIComponent(text));
 }
+async function shareOrder(text,files){
+ if(!files.length||typeof navigator.share!=='function')return false;
+ try{
+  if(typeof navigator.canShare==='function'&&!navigator.canShare({files}))return false;
+  await navigator.share({title:'سفارش طراحی',text,files});
+  return true;
+ }catch(e){
+  if(e&&e.name==='AbortError')return 'cancelled';
+  return false;
+ }
+}
+async function copyOrder(text,files){
+ const image=files.find(f=>/^image\//i.test(f.type));
+ if(image&&navigator.clipboard&&typeof navigator.clipboard.write==='function'&&typeof ClipboardItem!=='undefined'){
+  try{
+   const data={
+    'text/plain':new Blob([text],{type:'text/plain'})
+   };
+   data[image.type||'image/png']=image;
+   await navigator.clipboard.write([new ClipboardItem(data)]);
+   return {ok:true,image:true,files:files.length};
+  }catch(e){}
+ }
+ return {ok:await copyText(text),image:false,files:files.length};
+}
 async function sendVia(m){
  const form=$('orderForm');if(!form.reportValidity())return;
  const text=buildMessage();
  const files=[...$('files').files];
- if(files.length&&navigator.canShare&&navigator.canShare({files:files})){
-  try{await navigator.share({files:files,text:text});toast('فایل‌ها و متن سفارش برای ارسال آماده شد ✓');return;}
-  catch(e){if(e&&e.name==='AbortError')return;}
- }
+ const shared=await shareOrder(text,files);
+ if(shared==='cancelled')return;
+ if(shared){toast('فایل‌ها و متن سفارش برای ارسال آماده شد ✓');return;}
  const url=messengerUrl(m,text);
  if(m.mode==='query'){
   const w=window.open(url,'_blank');
@@ -966,16 +1056,28 @@ $('addPhone').addEventListener('click',()=>{
 });
 $('copyBtn').addEventListener('click',async()=>{
  const form=$('orderForm');if(!form.reportValidity())return;
- await copyText(buildMessage());
- $('copyBtn').textContent='✓ متن سفارش کپی شد';
- setTimeout(()=>$('copyBtn').textContent='▣ کپی متن کامل سفارش',2200);
+ const files=[...$('files').files];
+ const result=await copyOrder(buildMessage(),files);
+ if(result.image)toast('متن و تصویر سفارش کپی شد ✓');
+ else if(result.ok&&files.length)toast('متن سفارش کپی شد؛ فایل را از همین بخش پیوست کنید ✓');
+ else if(result.ok)toast('متن سفارش کپی شد ✓');
+ else toast('کپی خودکار انجام نشد؛ متن را انتخاب و کپی کنید');
+ $('copyBtn').textContent=result.image?'✓ کپی شد؛ انتخاب پیام‌رسان':'✓ کپی شد؛ انتخاب پیام‌رسان';
+ $('messengerOverlay').classList.add('open');
+ setTimeout(()=>$('copyBtn').textContent='▣ کپی متن کامل سفارش و ارسال',2200);
 });
 $('orderForm').addEventListener('reset',()=>setTimeout(()=>{$('summary').classList.add('empty');$('summary').textContent='با تکمیل فرم، خلاصه سفارش شما در این قسمت نمایش داده می‌شود...';$('extraPhones').innerHTML='';$('extraPhones').style.display='none';},0));
 $('closeCopy').addEventListener('click',()=>$('copyOverlay').classList.remove('open'));
 $('copyOverlay').addEventListener('click',e=>{if(e.target===$('copyOverlay'))$('copyOverlay').classList.remove('open');});
+$('closeMessenger').addEventListener('click',()=>$('messengerOverlay').classList.remove('open'));
+$('messengerOverlay').addEventListener('click',e=>{if(e.target===$('messengerOverlay'))$('messengerOverlay').classList.remove('open');});
 $('selectCopyBtn').addEventListener('click',()=>{$('copyArea').focus();$('copyArea').select();document.execCommand('copy');toast('متن کپی شد ✓');});
 /* پنل تنظیمات */
 const overlay=$('settingsOverlay');
+const userOverlay=$('userOverlay');
+$('userPanelBtn').addEventListener('click',()=>userOverlay.classList.add('open'));
+$('closeUserPanel').addEventListener('click',()=>userOverlay.classList.remove('open'));
+userOverlay.addEventListener('click',e=>{if(e.target===userOverlay)userOverlay.classList.remove('open')});
 async function hashPw(pw){
  try{
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ib-salt:'+pw));
@@ -1440,18 +1542,24 @@ function renderEditor(){
   title.setAttribute("aria-label","عنوان");
   title.oninput=()=>{p.title=title.value;renderList()};
   const ta=el("textarea",{className:"mp-body",value:p.text});ta.dir="auto";
-  const taWrap=el("div",{},[el("label",{className:"mp-label",textContent:"قالب مستر پرامپت (قابل ویرایش)"}),ta]);
+  const editLabel=el("label",{className:"mp-label",textContent:"قالب مستر پرامپت"});
+  editLabel.append(el("small",{className:"optional-tag",textContent:"قابل ویرایش"}));
+  const taWrap=el("div",{},[editLabel,ta]);
   const varsWrap=el("div");
   const meta=el("span",{className:"mp-meta"});
   const out=el("textarea",{className:"mp-body mp-out",readOnly:true});out.dir="auto";
   out.setAttribute("aria-label","متن نهایی");
-  const outWrap=el("div",{},[el("label",{className:"mp-label",textContent:"متن نهایی با مقدار متغیرها (آماده کپی)"}),out]);
+  const copyLabel=el("label",{className:"mp-label",textContent:"متن نهایی با مقدار متغیرها"});
+  copyLabel.append(el("small",{className:"optional-tag",textContent:"آماده کپی"}));
+  const outWrap=el("div",{},[copyLabel,out]);
   function drawVars(){
     varsWrap.innerHTML="";
     const vs=varsOf(p.text);
     out.value=fill(p);meta.textContent=fa(out.value.length)+" نویسه";
     if(!vs.length)return;
-    varsWrap.append(el("span",{className:"mp-label",textContent:"مقدار متغیرها (اختیاری)"}));
+    const varsLabel=el("span",{className:"mp-label",textContent:"مقدار متغیرها"});
+    varsLabel.append(el("small",{className:"optional-tag",textContent:"اختیاری"}));
+    varsWrap.append(varsLabel);
     const g=el("div",{className:"mp-vars"});
     vs.forEach(k=>{
       const inp=el("input",{value:p.vals[k]||"",placeholder:"مقدار را بنویس"});
@@ -1494,8 +1602,8 @@ function render(){
 /* دیالوگ‌های راهنما / درباره — از پنل تنظیمات اصلی هم باز می‌شوند */
 document.querySelectorAll("dialog.mp-dlg").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
 document.querySelectorAll("dialog.mp-dlg [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-$("mpHelpBtn").addEventListener("click",()=>$("dlg-help").showModal());
-$("mpAboutBtn").addEventListener("click",()=>$("dlg-about").showModal());
+ $('siteHelpBtn').addEventListener('click',()=>{$('userOverlay').classList.remove('open');$('dlg-help').showModal()});
+$("mpAboutBtn").addEventListener("click",()=>{$("userOverlay").classList.remove("open");$("dlg-about").showModal()});
 $("mpResetBtn").addEventListener("click",()=>{
  if(confirm("همه‌ی تغییرات مستر پرامپت‌ها از بین می‌رود و به حالت اول برمی‌گردد. ادامه می‌دهی؟"))location.reload();
 });
@@ -1519,6 +1627,7 @@ window.renderMpUser=function(){
 };
 /* معرفی به دوستان: شیر سیستم، با کپی لینک به‌عنوان جایگزین */
 $("mpShareBtn").addEventListener("click",async()=>{
+ $('userOverlay').classList.remove('open');
  const url=location.origin+location.pathname;
  const text="مستر پرامپت‌های حرفه‌ای محتوای اینستاگرام در "+brandTitle()+": "+url;
  if(navigator.share){
